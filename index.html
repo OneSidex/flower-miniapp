@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
+<title>Для тебя</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
+#flower{position:fixed;inset:0;width:100vw;height:100vh;object-fit:contain;background:#000;pointer-events:none;display:block}
+</style>
+</head>
+<body>
+<video id="flower" autoplay muted loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen" aria-hidden="true">
+  <source src="flower.mp4" type="video/mp4">
+</video>
+<script>
+const video=document.getElementById('flower');
+video.controls=false;
+['pause','ended'].forEach(event=>video.addEventListener(event,()=>{video.play().catch(()=>{})}));
+video.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('click',e=>{e.preventDefault();video.play().catch(()=>{})},{capture:true});
+document.addEventListener('touchstart',e=>e.preventDefault(),{capture:true,passive:false});
+document.addEventListener('keydown',e=>{if([' ','ArrowLeft','ArrowRight','k','K'].includes(e.key))e.preventDefault()},{capture:true});
+video.play().catch(()=>{});
+</script>
+</body>
+</html>
